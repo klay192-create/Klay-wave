@@ -11,8 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Распаковать исходники
-        run: unzip -o klay_wave_phone.zip && chmod -R u+w . && sed -i "s|import '../services/app_services.dart';|&\nimport '../widgets/widgets.dart';|" lib/screens/wave_screen.dart && sed -i "/import 'package:just_audio_windows/d" lib/services/app_services.dart && sed -i "/JustAudioWindows.init();/d" lib/services/app_services.dart
+      - name: Подготовить исходники
+        run: |
+          unzip -o klay_wave_phone.zip
+          chmod -R u+w .
+          sed -i "s|import '../services/app_services.dart';|&\nimport '../widgets/widgets.dart';|" lib/screens/wave_screen.dart
+          sed -i "/import 'package:just_audio_windows/d" lib/services/app_services.dart
+          sed -i "/JustAudioWindows.init();/d" lib/services/app_services.dart
+          sed -i "s/FilePicker.platform.pickFiles(/FilePicker.pickFiles(/" lib/screens/settings_screen.dart
+          sed -i "/allowMultiple: true,/d" lib/screens/settings_screen.dart
+          sed -i "s/if (result == null || result.files.isEmpty) return;/if (result.isEmpty) return;/" lib/screens/settings_screen.dart
+          sed -i "s/for (final f in result.files)/for (final f in result)/" lib/screens/settings_screen.dart
+          sed -i "s/durationSec: f.size > 0 ? null : null,/durationSec: null,/" lib/screens/settings_screen.dart
 
       - uses: subosito/flutter-action@v2
         with:
