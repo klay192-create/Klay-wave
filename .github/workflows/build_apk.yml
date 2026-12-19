@@ -20,6 +20,7 @@ jobs:
 
       - run: flutter create --platforms=android --project-name klay_wave .
       - run: flutter pub get
+      - run: flutter pub upgrade --major-versions file_picker
       - run: flutter build apk --release
 
       - uses: actions/upload-artifact@v4
