@@ -11,9 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Распаковать исходники
-        run: unzip -o klay_wave_phone.zip
-        
+      -       - name: Распаковать исходники
+        run: unzip -o klay_wave_phone.zip && sed -i "s|import '../services/app_services.dart';|&\nimport '../widgets/widgets.dart';|" lib/screens/wave_screen.dart
 
       - uses: subosito/flutter-action@v2
         with:
